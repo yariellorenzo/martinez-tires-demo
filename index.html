@@ -61,6 +61,11 @@
     .contact-card p { color: #e6e6e6; font-size: 1.1rem; }
     .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .btn { position: relative; overflow: hidden; }
+    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.3); width: 100px; height: 100px; margin-left: -50px; margin-top: -50px; animation: rippleAnim 0.6s linear; pointer-events: none; }
+    @keyframes rippleAnim { from{transform:scale(0);opacity:1} to{transform:scale(4);opacity:0} }
+    .card { cursor: pointer; }
+    .card.expanded { background: rgba(234,179,8,0.12) !important; border-color: rgba(234,179,8,0.6) !important; transform: scale(1.03); box-shadow: 0 12px 40px rgba(234,179,8,0.2); }
     footer { padding: 30px 60px; text-align: center; border-top: 1px solid rgba(234,179,8,0.1); color: #333; font-size: 0.8rem; letter-spacing: 1px; }
     @media (max-width: 600px) { nav { padding: 15px 20px; } .hero h1 { font-size: 2rem; } .services, .contact { padding: 60px 20px; } }
   </style>
@@ -69,8 +74,9 @@
   <nav>
     <div class="logo">Martinez Tires</div>
     <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
   <section class="hero">
@@ -78,7 +84,7 @@
     <h1>Martinez Tires</h1>
     <p>New and used tires, fast installation, unbeatable prices. Serving Dorchester and all of Boston.</p>
     <a href="tel:6172820087" class="btn">Call Now · (617) 282-0087</a>
-    <a href="#services" class="btn btn-outline">Our Services</a>
+    <a href="services.html" class="btn btn-outline">Our Services</a>
   </section>
   <div class="divider"><span>✦</span></div>
   <section class="services fade-in" id="services">
@@ -107,6 +113,15 @@
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => card.classList.toggle('expanded')));
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const r = document.createElement('span'); r.className='ripple';
+        const rect = this.getBoundingClientRect();
+        r.style.left=(e.clientX-rect.left)+'px'; r.style.top=(e.clientY-rect.top)+'px';
+        this.appendChild(r); setTimeout(()=>r.remove(),600);
+      });
+    });
   </script>
 </body>
 </html>
